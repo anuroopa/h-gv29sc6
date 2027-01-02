@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Viewing Checklist</title>
+<style>
+  :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #222; }
+  * { box-sizing: border-box; }
+  body { max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.45; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-bottom: 1px solid #ccc; padding-bottom: 14px; }
+  h1 { margin: 0; font-size: 1.6rem; }
+  header p { flex-basis: 100%; margin: 0; color: #555; }
+  .actions { display: flex; gap: 8px; margin-left: auto; }
+  button { border: 1px solid #777; border-radius: 5px; background: #fff; padding: 7px 12px; font: inherit; cursor: pointer; }
+  button:hover { background: #f2f2f2; }
+  .property { display: flex; align-items: center; gap: 8px; margin: 16px 0; }
+  .property input { flex: 1; min-width: 160px; padding: 7px; font: inherit; }
+  .privacy, #status { color: #555; font-size: .9rem; }
+  section { margin: 20px 0; }
+  h2 { margin: 0 0 8px; font-size: 1.15rem; }
+  .items { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 8px 18px; }
+  .items label { display: flex; align-items: flex-start; gap: 8px; }
+  .items input { margin-top: 5px; }
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .notes label { display: grid; gap: 5px; font-weight: 600; }
+  textarea { min-height: 100px; padding: 8px; font: inherit; resize: vertical; }
+  footer { margin-top: 24px; border-top: 1px solid #ccc; padding-top: 12px; color: #555; font-size: .9rem; }
+  @media print {
+    body { max-width: none; padding: 0; font-size: 10pt; }
+    .actions, #status { display: none; }
+    header { padding-bottom: 8px; }
+    section { break-inside: avoid; margin: 14px 0; }
+    .items { grid-template-columns: repeat(2, 1fr); }
+    textarea { min-height: 70px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Home Viewing Checklist</h1>
+  <div class="actions">
+    <button id="print" type="button">Print</button>
+    <button id="clear" type="button">Clear saved checklist</button>
+  </div>
+  <p>A general walkthrough aid for any home. Listing-specific questions belong in the HomeTracker listing card.</p>
+</header>
+
+<label class="property">Property / address <input id="address" autocomplete="off"></label>
+<p class="privacy">Checks, address, and notes save in this browser only. Use Print to keep a paper copy; this is not a substitute for an independent inspection.</p>
+<p id="status" role="status" aria-live="polite"></p>
+
+<section>
+  <h2>Outside and site</h2>
+  <div class="items">
+    <label><input type="checkbox" data-check="walkaround"> Walk the full perimeter; look for visible cracks, movement, or repairs.</label>
+    <label><input type="checkbox" data-check="roof"> Look at the roof from the ground for uneven areas, missing shingles, or visible wear.</label>
+    <label><input type="checkbox" data-check="gutters"> Check gutters and downspouts; note where roof water drains.</label>
+    <label><input type="checkbox" data-check="drainage"> Look for standing water, erosion, damp areas, and grading toward the home.</label>
+    <label><input type="checkbox" data-check="exterior"> Check siding, trim, masonry, paint, and visible wood for damage or moisture.</label>
+    <label><input type="checkbox" data-check="windows"> Open and close accessible windows and exterior doors; check seals and operation.</label>
+    <label><input type="checkbox" data-check="grounds"> Note trees near the home, retaining walls, fences, and their visible condition.</label>
+    <label><input type="checkbox" data-check="site"> Walk the yard and access areas; note slope, drainage, privacy, and nearby noise.</label>
+  </div>
+</section>
+
+<section>
+  <h2>Inside and moisture</h2>
+  <div class="items">
+    <label><input type="checkbox" data-check="floors"> Notice sloping or springy floors, cracked tile, and doors that do not sit squarely.</label>
+    <label><input type="checkbox" data-check="ceilings"> Look at ceilings and walls for stains, bubbling, cracks, or unusually fresh patches.</label>
+    <label><input type="checkbox" data-check="odor"> Notice musty, damp, smoke, or strong masking odors.</label>
+    <label><input type="checkbox" data-check="doors"> Try interior doors and accessible windows; note sticking or damaged hardware.</label>
+    <label><input type="checkbox" data-check="water"> Run faucets and showers; check hot water, pressure, drainage, and under-sink areas.</label>
+    <label><input type="checkbox" data-check="toilets"> Flush toilets and look around fixtures for leaks or soft flooring.</label>
+    <label><input type="checkbox" data-check="ventilation"> Check bathroom and kitchen ventilation; note visible condensation or discoloration.</label>
+    <label><input type="checkbox" data-check="attic"> If accessible and safe, look for visible staining, odors, or signs of pests in attic/storage areas.</label>
+  </div>
+</section>
+
+<section>
+  <h2>Systems and safety</h2>
+  <div class="items">
+    <label><input type="checkbox" data-check="hvac"> Ask to operate heating and cooling; note noises, airflow, and thermostat response.</label>
+    <label><input type="checkbox" data-check="waterheater"> Ask the age and service history of the water heater and major equipment.</label>
+    <label><input type="checkbox" data-check="electrical"> Check a sample of lights and outlets; note any visible electrical concerns.</label>
+    <label><input type="checkbox" data-check="safety"> Locate smoke and carbon-monoxide alarms and check whether they are present.</label>
+    <label><input type="checkbox" data-check="appliances"> Confirm which appliances and fixtures are included; test them if permitted.</label>
+    <label><input type="checkbox" data-check="connectivity"> Check mobile reception and ask about available internet service if important.</label>
+  </div>
+</section>
+
+<section>
+  <h2>Questions and documents</h2>
+  <div class="items">
+    <label><input type="checkbox" data-check="ages"> Ask for ages, service records, and warranties for roof and major systems.</label>
+    <label><input type="checkbox" data-check="repairs"> Ask about past leaks, water intrusion, pests, repairs, and recurring issues.</label>
+    <label><input type="checkbox" data-check="permits"> Request permits and receipts for significant additions or replacement work.</label>
+    <label><input type="checkbox" data-check="disclosures"> Review seller disclosures and available inspection or specialist reports.</label>
+    <label><input type="checkbox" data-check="insurance"> Check insurability and obtain an insurance estimate before making a decision.</label>
+    <label><input type="checkbox" data-check="costs"> Ask about utility costs, property taxes, HOA fees, and any assessments.</label>
+    <label><input type="checkbox" data-check="property"> Confirm boundaries, easements, shared features, and included items in writing.</label>
+    <label><input type="checkbox" data-check="inspection"> Plan an independent inspection and specialist follow-up; cash does not replace due diligence.</label>
+  </div>
+</section>
+
+<section>
+  <h2>Offer and closing (including cash offers)</h2>
+  <div class="items">
+    <label><input type="checkbox" data-check="proof"> Confirm acceptable proof of funds and that funds will be available by closing; share documents securely.</label>
+    <label><input type="checkbox" data-check="cash-to-close"> Get a written cash-to-close estimate from the closing attorney or title company, including fees and prorations.</label>
+    <label><input type="checkbox" data-check="earnest"> Confirm earnest-money amount, due date, escrow holder, and how it will be credited at closing.</label>
+    <label><input type="checkbox" data-check="wire"> Verify wire instructions by calling a trusted, independently confirmed number before sending money.</label>
+    <label><input type="checkbox" data-check="title"> Review the title search/commitment, liens, easements, and owner's title-insurance options.</label>
+    <label><input type="checkbox" data-check="appraisal"> Consider an independent appraisal even if no lender requires one.</label>
+    <label><input type="checkbox" data-check="reserves"> Set aside funds for closing costs, immediate repairs, and post-closing reserves.</label>
+  </div>
+</section>
+
+<section>
+  <h2>Notes and next steps</h2>
+  <div class="notes">
+    <label>What I like<textarea id="likes"></textarea></label>
+    <label>Concerns to investigate<textarea id="concerns"></textarea></label>
+    <label>Questions / people to contact<textarea id="questions"></textarea></label>
+    <label>Possible repairs and rough costs<textarea id="costs"></textarea></label>
+  </div>
+</section>
+
+<footer>Use this as a reminder list, not a condition assessment. Verify important details with qualified professionals and written documents.</footer>
+
+<script>
+(() => {
+  const key = "hometracker-home-viewing-checklist-v1";
+  const status = document.getElementById("status");
+  const fields = [...document.querySelectorAll("[data-check], #address, textarea")];
+
+  function readSaved() {
+    try {
+      const saved = localStorage.getItem(key);
+      return saved ? JSON.parse(saved) : {};
+    } catch (error) {
+      status.textContent = "Saved checklist data could not be read in this browser; printing is still available.";
+      console.error("Could not read the saved home checklist.", error);
+      return {};
+    }
+  }
+
+  function save() {
+    const values = {};
+    for (const field of fields) {
+      values[field.dataset.check || field.id] = field.type === "checkbox" ? field.checked : field.value;
+    }
+    try {
+      localStorage.setItem(key, JSON.stringify(values));
+      status.textContent = "Saved in this browser.";
+    } catch (error) {
+      status.textContent = "Could not save in this browser; use Print to keep your notes.";
+      console.error("Could not save the home checklist.", error);
+    }
+  }
+
+  const saved = readSaved();
+  for (const field of fields) {
+    const value = saved[field.dataset.check || field.id];
+    if (field.type === "checkbox") field.checked = value === true;
+    else if (typeof value === "string") field.value = value;
+    field.addEventListener("input", save);
+    field.addEventListener("change", save);
+  }
+
+  document.getElementById("print").addEventListener("click", () => window.print());
+  document.getElementById("clear").addEventListener("click", () => {
+    if (!window.confirm("Clear this checklist, address, and saved notes from this browser?")) return;
+    try {
+      localStorage.removeItem(key);
+      for (const field of fields) {
+        if (field.type === "checkbox") field.checked = false;
+        else field.value = "";
+      }
+      status.textContent = "Saved checklist cleared.";
+    } catch (error) {
+      status.textContent = "Could not clear saved data in this browser.";
+      console.error("Could not clear the saved home checklist.", error);
+    }
+  });
+})();
+</script>
+</body>
+</html>
